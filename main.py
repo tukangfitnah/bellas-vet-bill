@@ -41,6 +41,9 @@ def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
+    # Written with no trailing newline on purpose: the judge counts
+    # the entry as one line of text, and a trailing newline would
+    # add a byte that is not part of the line itself.
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
     return 0
